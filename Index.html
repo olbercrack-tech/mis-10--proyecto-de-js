@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mis 10 proyectos de html</title>
+    <link rel="stylesheet" href="10.css">
+</head>
+<body>
+    <header>
+        <h1>Mis 10 proyectos js Olberth Alvarez</h1>
+        <nav>
+            <Ul>
+                <li><a href="#Contador" onclick="MostrarSeccion('contador')">Contador inteligente</a></li>
+                <li><a href="#Lista-tareas" onclick="MostrarSeccion('Lista-tareas')">Lista de tareas</a></li>
+                <li><a href="#adivina-numero" onclick="MostrarSeccion('adivina-numero')">Adivina el numero</a></li>
+                <li><a href="#calculadora-basica" onclick="MostrarSeccion('calculadora-basica')">Calculadora basica</a></li>
+                <li><a href="#cambio-colores" onclick="MostrarSeccion('cambio-colores')">Cambio de colores</a></li>
+                <li><a href="#temporizador" onclick="MostrarSeccion('temporizador')">Temporizador</a></li>
+                <li><a href="#Generador-Contraseña" onclick="MostrarSeccion('Generador-Contraseña')">Generador de contraseña</a></li>
+                <li><a href="#Cambio-modo" onclick="MostrarSeccion('Cambio-modo')">Cambio de modo</a></li>
+                <li><a href="#Piedra-Papel-Tijera" onclick="MostrarSeccion('Piedra-Papel-Tijera')">Piedra-papel-tijera</a></li>
+                <li><a href="#Galeria-Imagenes" onclick="MostrarSeccion('Galeria_Imagenes')">Galeria de imagenes</a></li>
+            </Ul>
+
+            
+        </nav>
+    </header>
+    <div id="proyectos">
+        <section id="contador" class="proyecto">
+            <H2>Contador Inteligente</H2>
+            <div id="contador-display">0</div>
+            <button onclick="incrementar()">+1</button>
+            <button onclick="decrementar()">-1</button>
+            <button onclick="reinicio()"> Reiniciar</button>
+        </section>
+        
+        <section id="Lista-tareas" class="proyecto" style="display: none;">
+            <h2>Lista de tareas</h2>
+            <input type="text" id="tarea-input" placeholder="Escribe tu tarea">
+            <button onclick="agregarTarea()"> A</button>
+            <ul id="tareas-lista"></ul>
+        </section>
+
+        <section id="adivina-numero" class="proyecto" style="display: none;">
+            <h2>Adivina el numero</h2>
+            <input type="text" id="numero-input" placeholder="Escribe un numero del 1 al 100">
+            <Button onclick="adivinar()"> Advinar</Button>
+            <div id="Resultado-adivinanza"></div>
+        </section>
+
+        <section id="calculadora-basica" class="proyecto" style="display: none;">
+            <h2>Calculadora Basica</h2>
+            <input type="text" id="calculadora-display" disabled>
+            <div>
+                <button onclick="agregarNumero(7)">7</button>
+                <button onclick="agregarNumero(8)">8</button>
+                <button onclick="agregarNumero(9)">9</button>
+                <button onclick="operar('/')">/</button>
+            </div>
+            <div>
+                <button onclick="agregarNumero(4)">4</button>
+                <button onclick="agregarNumero(5)">5</button>
+                <button onclick="agregarNumero(6)">6</button>
+                <button onclick="operar('*')">*</button>
+            </div>
+            <div>
+                <button onclick="agregarNumero(1)">1</button>
+                <button onclick="agregarNumero(2)">2</button>
+                <button onclick="agregarNumero(3)">3</button>
+                <button onclick="operar('-')">-</button>
+            </div>
+            <div>
+                <button onclick="borrar()">C</button>
+                <button onclick="agregarNumero(0)">0</button>
+                <button onclick="calcular()">=</button>
+                <button onclick="operar('+')">+</button>
+            </div>
+        </section>
+
+        <section id="cambio-colores" class="proyecto" style="display: none;">
+            <h2>Cambio de color</h2>
+            <button onclick="cambiarcolor()">cambiar</button>
+            <div id="color-codigo"></div>
+        </section>
+        <section id="temporizador" class="proyecto" style="display: none;">
+            <h2>Temporizador</h2>
+            <input type="number" id="minutos" placeholder="Escribe los minutos">
+            <input type="number" id="segundos" placeholder="Escribe lo segundos">
+            <button onclick="inciartemporizador()"> Iniciar</button>
+            <button onclick="Detenertemporizador()">Detener</button>
+            <button onclick="Reinciartemporizador()"> Reinciar</button>
+            <div id="temporizador-display">00:00</div>  
+            
+        </section>
+
+        <section id="Generador-Contraseña" class="proyecto" style="display: none;">
+            <h2>Generador de Contraseña</h2>
+            <input type="number" id="longitud" min="8" max="12" placeholder="Longitud">
+            <label><input type="checkbox" id="mayusculas"> Mayúsculas</label>
+            <label><input type="checkbox" id="minusculas"> Minúsculas</label>
+            <label><input type="checkbox" id="numeros"> Números</label>
+            <label><input type="checkbox" id="simbolos"> Símbolos</label>
+            <button onclick="generarContrasena()">Generar contraseña</button>
+            <div id="contrasena-display"></div>
+            <button id="btn-copiar" onclick="copiarcontrasena()" style="background: #3498db;"> copiar</button>
+        </section>
+        
+         <section id="Cambio-modo" class="proyecto" style="display: none;">
+            <h2>Cambio de modo</h2>
+            <button onclick="Togglemodo()"> Cambiar modo</button>
+         </section>
+
+         <section id="Piedra-Papel-Tijera" class="proyecto" style="display: none;">
+         <h2>Pieda,Papel,Tijera</h2> 
+         <div id="marcador" style="font-weight: bold; margin-bottom: 10px;">
+        Jugador: <span id="puntos-usuario">0</span> | PC: <span id="puntos-pc">0</span>
+    </div>
+         <Button onclick="jugar('piedra')"> Piedra</Button>
+         <Button onclick="jugar('tijera')"> Tijera</Button>
+         <Button onclick="jugar('papel')"> Papel</Button>   
+         <Button onclick="reiniciarJuego()" style="background-color: #e74c3c; margin-top: 10px;"> Reinicar Marcador</Button>
+         
+         <p id="resultado-texto">¡Elige una opción!</p>
+         </section>
+
+        
+<section id="Galeria_Imagenes" class="proyecto" style="display: none;">
+    <h2>Galería de Imágenes con Filtros</h2>
+    
+    
+    <div class="controles">
+        <input type="text" id="Buscador" placeholder="Buscar por palabra clave...">
+        
+        <div class="filtros">
+            <button onclick="filtrarCategoria('Todas')">Todas</button>
+            <button onclick="filtrarCategoria('Animales')">Animales</button>
+            <button onclick="filtrarCategoria('Tecnología')">Tecnología</button>
+            <button onclick="filtrarCategoria('Naturaleza')">Naturaleza</button>
+        </div>
+    </div>
+
+   
+    <div id="Imagenes-grid"></div>
+
+    <div id="Overlay" class="overlay" onclick="cerrarModal()">
+        <span class="close">&times;</span>
+        <img id="Imagen-Modal">
+    </div>
+</section>
+    <script src="Script.js"></script>
+
+    <footer class="footer-principal">
+        <div class="contenedor">
+        <p>2026 Creador por <strong>Olberth Alvarez</strong></p>
+        </div>
+        <nav class="footer-nav">
+            <a href="https://github.com/olbercrack-tech?tab=repositories" target="_blank" rel="noopener"> Cuenta de githud</a>
+        </nav>
+        
+        
+    </footer>
+    
+
+
+     
+
+    
+</body>
+</html>
